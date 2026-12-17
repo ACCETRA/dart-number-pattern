@@ -1,13 +1,14 @@
 import 'dart:io';
 
-void main() {
-  stdout.write("Enter a number n: ");
-  int n = int.parse(stdin.readLineSync()!);
+import 'package:dart_console_app/dart_console_app.dart';
 
-  for (int i = 1; i <= n; i++) {
-    for (int j = 1; j <= i; j++) {
-      stdout.write("$j ");
-    }
-    print(""); // new line
+void main() {
+  stdout.write('Enter a number n: ');
+  final n = int.tryParse(stdin.readLineSync()?.trim() ?? '');
+  if (n == null || n < 1) {
+    stderr.writeln('Please enter a whole number of 1 or more.');
+    exitCode = 64;
+    return;
   }
+  print(numberPattern(n));
 }
